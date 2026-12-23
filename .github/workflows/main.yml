@@ -15,14 +15,14 @@ jobs:
 
     steps:
       # 使用 GITHUB_TOKEN 拉取代码，确保有写权限
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.9'
+          python-version: '3.12'
 
       - name: Install dependencies
         run: |
@@ -38,7 +38,7 @@ jobs:
         run: |
           git config --global user.email "tianshideyou@proton.me"
           git config --global user.name "tianshipapa"
-          if [ -n "$(git status --porcelain)" ]; then
+          if [ -n "$(git status --porcelain ip.txt)" ]; then
             git add ip.txt
             git commit -m "Automatic update"
             git push
